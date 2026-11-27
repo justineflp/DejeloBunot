@@ -12,12 +12,14 @@ import com.dejelobunot.secretsanta.repository.ParticipantRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class ParticipantService {
 
     private final ParticipantRepository participantRepository;
@@ -40,6 +42,7 @@ public class ParticipantService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional
     public ParticipantResponse addParticipant(Long eventId, Long familyId, CreateParticipantRequest request) {
         Event event = eventService.findEventOrThrow(eventId);
         Family family = familyService.findFamilyOrThrow(familyId);
@@ -53,6 +56,7 @@ public class ParticipantService {
         return toResponse(participantRepository.save(participant));
     }
 
+    @Transactional
     public ParticipantResponse updateParticipant(Long eventId, Long participantId, CreateParticipantRequest request) {
         eventService.findEventOrThrow(eventId);
         Participant participant = findParticipantOrThrow(participantId);
@@ -66,12 +70,14 @@ public class ParticipantService {
         return toResponse(participantRepository.save(participant));
     }
 
+    @Transactional
     public void deleteParticipant(Long eventId, Long participantId) {
         eventService.findEventOrThrow(eventId);
         Participant participant = findParticipantOrThrow(participantId);
         participantRepository.delete(participant);
     }
 
+    @Transactional
     public void updateWishlist(Long eventId, Long participantId, UpdateWishlistRequest request) {
         eventService.findEventOrThrow(eventId);
         Participant participant = findParticipantOrThrow(participantId);

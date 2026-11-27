@@ -8,12 +8,14 @@ import com.dejelobunot.secretsanta.exception.ResourceNotFoundException;
 import com.dejelobunot.secretsanta.repository.FamilyRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class FamilyService {
 
     private final FamilyRepository familyRepository;
@@ -26,6 +28,7 @@ public class FamilyService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional
     public FamilyResponse createFamily(Long eventId, CreateFamilyRequest request) {
         Event event = eventService.findEventOrThrow(eventId);
         Family family = Family.builder()
@@ -35,6 +38,7 @@ public class FamilyService {
         return toResponse(familyRepository.save(family));
     }
 
+    @Transactional
     public FamilyResponse updateFamily(Long eventId, Long familyId, CreateFamilyRequest request) {
         eventService.findEventOrThrow(eventId);
         Family family = findFamilyOrThrow(familyId);
@@ -42,6 +46,7 @@ public class FamilyService {
         return toResponse(familyRepository.save(family));
     }
 
+    @Transactional
     public void deleteFamily(Long eventId, Long familyId) {
         eventService.findEventOrThrow(eventId);
         Family family = findFamilyOrThrow(familyId);

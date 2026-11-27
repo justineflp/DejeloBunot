@@ -9,12 +9,14 @@ import com.dejelobunot.secretsanta.repository.EventRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class EventService {
 
     private final EventRepository eventRepository;
@@ -31,6 +33,7 @@ public class EventService {
         return toResponse(event);
     }
 
+    @Transactional
     public EventResponse createEvent(CreateEventRequest request) {
         Event event = Event.builder()
                 .name(request.getName())

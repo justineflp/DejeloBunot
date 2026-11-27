@@ -15,15 +15,15 @@ Get-Content $EnvFile | ForEach-Object {
 }
 $env:SPRING_PROFILES_ACTIVE = "prod"
 
-$JarPath = Join-Path $RootDir "backend\target\bunot.jar"
-if (-not (Test-Path $JarPath)) {
-    Write-Host "Building backend JAR..." -ForegroundColor Yellow
-    Push-Location (Join-Path $RootDir "backend")
-    try {
-        mvn package -DskipTests
-    } finally {
-        Pop-Location
+Write-Host "Building backend JAR..." -ForegroundColor Yellow
+Push-Location (Join-Path $RootDir "backend")
+try {
+    mvn -q package -DskipTests
+    if ($LASTEXITCODE -ne 0) {
+        throw "Backend build failed."
     }
+} finally {
+    Pop-Location
 }
 
 Write-Host "Starting backend (prod profile -> Supabase)..." -ForegroundColor Cyan

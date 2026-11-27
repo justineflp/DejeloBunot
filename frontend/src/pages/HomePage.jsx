@@ -62,7 +62,7 @@ export default function HomePage() {
         <Link to="/reveal" className="flex-1 text-center py-4 px-6 rounded-2xl font-heading text-2xl font-bold transition-transform hover:scale-105 active:scale-95"
           style={{ background: 'linear-gradient(135deg, #c0392b, #96281b)', boxShadow: '0 4px 20px rgba(192,57,43,0.5)' }}>
           🎁 I&apos;m a Participant
-          <span className="block text-sm font-body font-normal mt-1 opacity-80">Reveal My Santa</span>
+          <span className="block text-sm font-body font-normal mt-1 opacity-80">See Who I Drew</span>
         </Link>
         <Link to="/admin/login" className="flex-1 text-center py-4 px-6 rounded-2xl font-heading text-2xl font-bold transition-transform hover:scale-105 active:scale-95"
           style={{ background: 'linear-gradient(135deg, #27ae60, #1e8449)', boxShadow: '0 4px 20px rgba(39,174,96,0.4)' }}>
