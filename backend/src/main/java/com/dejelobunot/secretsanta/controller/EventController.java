@@ -2,6 +2,7 @@ package com.dejelobunot.secretsanta.controller;
 
 import com.dejelobunot.secretsanta.dto.CreateEventRequest;
 import com.dejelobunot.secretsanta.dto.EventResponse;
+import com.dejelobunot.secretsanta.dto.UpdateEventRequest;
 import com.dejelobunot.secretsanta.dto.VerifyAdminRequest;
 import com.dejelobunot.secretsanta.service.EventService;
 import jakarta.validation.Valid;
@@ -33,6 +34,13 @@ public class EventController {
     @GetMapping("/{id}")
     public ResponseEntity<EventResponse> getEvent(@PathVariable Long id) {
         return ResponseEntity.ok(eventService.getEvent(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<EventResponse> updateEvent(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateEventRequest request) {
+        return ResponseEntity.ok(eventService.updateEvent(id, request));
     }
 
     @PostMapping("/{id}/verify-admin")

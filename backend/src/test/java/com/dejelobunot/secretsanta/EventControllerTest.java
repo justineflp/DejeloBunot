@@ -195,6 +195,45 @@ class EventControllerTest {
                 .andExpect(status().isUnprocessableEntity());
     }
 
+    @Test
+    void updateEvent_validPinUpdatesDateAndBudget_invalidPinReturns401() throws Exception {
+        Map<String, Object> createBody = Map.of(
+                "name", "Editable Party",
+                "eventDate", "2026-12-25",
+                "budget", 500,
+                "adminPin", "editPin"
+        );
+        MvcResult evtResult = mockMvc.perform(post("/api/events")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(createBody)))
+                .andExpect(status().isCreated())
+                .andReturn();
+        Map<?, ?> evt = objectMapper.readValue(evtResult.getResponse().getContentAsString(), Map.class);
+        int eventId = (int) evt.get("id");
+
+        Map<String, Object> updateBody = Map.of(
+                "eventDate", "2026-12-20",
+                "budget", 1000,
+                "adminPin", "editPin"
+        );
+        mockMvc.perform(put("/api/events/" + eventId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(updateBody)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.eventDate").value("2026-12-20"))
+                .andExpect(jsonPath("$.budget").value(1000));
+
+        Map<String, Object> badPinBody = Map.of(
+                "eventDate", "2026-12-21",
+                "budget", 2000,
+                "adminPin", "wrongPin"
+        );
+        mockMvc.perform(put("/api/events/" + eventId)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(badPinBody)))
+                .andExpect(status().isUnauthorized());
+    }
+
     // Helper methods
     private int createFamily(int eventId, String name) throws Exception {
         Map<String, String> body = Map.of("name", name);

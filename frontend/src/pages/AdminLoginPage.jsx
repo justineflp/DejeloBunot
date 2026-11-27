@@ -14,16 +14,16 @@ export default function AdminLoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!pin.trim()) return toast.error('Please enter your admin PIN.')
+    if (!pin.trim()) return toast.error('Please enter the administrator PIN.')
     setLoading(true)
     try {
       const res = await verifyAdmin(EVENT_ID, pin)
       if (res.data?.valid) {
         sessionStorage.setItem('adminPin', pin)
-        toast.success('Welcome, Admin! 🎅')
+        toast.success('Signed in to Admin Console.')
         navigate('/admin')
       } else {
-        toast.error('Incorrect PIN. Try again! 🚫')
+        toast.error('Incorrect administrator PIN.')
       }
     } catch (err) {
       const msg = err.response?.data?.message || 'Invalid PIN or server error.'
@@ -34,29 +34,33 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12 relative"
-      style={{ background: 'radial-gradient(ellipse at top, #2d1b1b 0%, #1a0a0a 70%)' }}>
+    <div
+      className="min-h-screen flex flex-col items-center justify-center px-4 py-12 relative"
+      style={{ background: 'radial-gradient(ellipse at top, #2d1b1b 0%, #1a0a0a 70%)' }}
+    >
       <Snowfall count={20} />
 
       <div className="w-full max-w-sm fade-in">
         <div className="text-center mb-6">
-          <span className="text-6xl">🎅</span>
-          <h1 className="font-heading text-5xl mt-2" style={{ color: '#f39c12' }}>Admin Login</h1>
-          <p className="text-foreground/60 text-sm mt-1">Enter your secret admin PIN</p>
+          <p className="text-xs uppercase tracking-[0.3em] font-semibold mb-1" style={{ color: '#c0392b' }}>
+            Dejelo Christmas Party Bunot
+          </p>
+          <h1 className="font-heading text-5xl" style={{ color: '#f39c12' }}>Admin Console</h1>
+          <p className="text-foreground/60 text-sm mt-1">Sign in with your administrator PIN to manage the event.</p>
         </div>
 
         <Card>
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div>
-              <label htmlFor="pin" className="block text-sm font-semibold mb-2 text-foreground/80">
-                🔑 Admin PIN
+              <label htmlFor="pin" className="block text-xs uppercase tracking-wider font-semibold mb-2 text-foreground/70">
+                Administrator PIN
               </label>
               <input
                 id="pin"
                 type="password"
                 value={pin}
                 onChange={e => setPin(e.target.value)}
-                placeholder="Enter PIN…"
+                placeholder="Enter PIN"
                 autoComplete="current-password"
                 className="w-full px-4 py-3 rounded-xl text-lg font-mono tracking-widest outline-none focus:ring-2"
                 style={{
@@ -71,10 +75,10 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl font-heading text-2xl font-bold transition-transform hover:scale-105 active:scale-95 disabled:opacity-60"
-              style={{ background: 'linear-gradient(135deg, #c0392b, #96281b)', boxShadow: '0 4px 20px rgba(192,57,43,0.5)' }}
+              className="w-full py-3 rounded-xl font-heading text-2xl font-bold transition-transform hover:scale-[1.02] active:scale-95 disabled:opacity-60"
+              style={{ background: 'linear-gradient(135deg, #c0392b, #96281b)', boxShadow: '0 4px 20px rgba(192,57,43,0.45)' }}
             >
-              {loading ? <LoadingSpinner size="sm" label="" /> : '🔓 Enter'}
+              {loading ? <LoadingSpinner size="sm" label="" /> : 'Sign In'}
             </button>
           </form>
         </Card>

@@ -12,6 +12,7 @@ const api = axios.create({
 // ── Events ───────────────────────────────────────────────────────────────────
 export const getEvent    = (id = EVENT_ID) => api.get(`/api/events/${id}`)
 export const createEvent = (data)          => api.post('/api/events', data)
+export const updateEvent = (id = EVENT_ID, data) => api.put(`/api/events/${id}`, data)
 export const verifyAdmin = (id = EVENT_ID, pin) =>
   api.post(`/api/events/${id}/verify-admin`, { adminPin: pin })
 

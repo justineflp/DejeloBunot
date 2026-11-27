@@ -2,6 +2,7 @@ package com.dejelobunot.secretsanta.service;
 
 import com.dejelobunot.secretsanta.dto.CreateEventRequest;
 import com.dejelobunot.secretsanta.dto.EventResponse;
+import com.dejelobunot.secretsanta.dto.UpdateEventRequest;
 import com.dejelobunot.secretsanta.entity.Event;
 import com.dejelobunot.secretsanta.exception.InvalidPinException;
 import com.dejelobunot.secretsanta.exception.ResourceNotFoundException;
@@ -42,6 +43,24 @@ public class EventService {
                 .adminPinHash(passwordEncoder.encode(request.getAdminPin()))
                 .drawCompleted(false)
                 .build();
+        return toResponse(eventRepository.save(event));
+    }
+
+    @Transactional
+    public EventResponse updateEvent(Long id, UpdateEventRequest request) {
+        Event event = findEventOrThrow(id);
+        if (!passwordEncoder.matches(request.getAdminPin(), event.getAdminPinHash())) {
+            throw new InvalidPinException("Invalid admin PIN");
+        }
+        if (request.getName() != null && !request.getName().isBlank()) {
+            event.setName(request.getName().trim());
+        }
+        if (request.getEventDate() != null) {
+            event.setEventDate(request.getEventDate());
+        }
+        if (request.getBudget() != null) {
+            event.setBudget(request.getBudget());
+        }
         return toResponse(eventRepository.save(event));
     }
 
