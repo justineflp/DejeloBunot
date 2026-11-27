@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #1a0a0a;
+  color: #fff5f5;
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Mountains of Christmas', cursive; }
+
+/* ── Snowflake ── */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: #fff;
+  font-size: 1.2em;
+  pointer-events: none;
+  z-index: 9999;
+  animation: snowfall linear infinite;
+  user-select: none;
+}
+
+@keyframes snowfall {
+  0%   { transform: translateY(-10vh) translateX(0px) rotate(0deg); opacity: 1; }
+  50%  { transform: translateY(50vh)  translateX(25px) rotate(180deg); opacity: 0.8; }
+  100% { transform: translateY(110vh) translateX(-15px) rotate(360deg); opacity: 0.2; }
+}
+
+/* ── Gift Box ── */
+.gift-scene {
+  perspective: 600px;
+}
+.gift-lid {
+  transform-origin: bottom center;
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  transform: rotateX(0deg);
+}
+.gift-lid.open {
+  transform: rotateX(-130deg);
+}
+
+/* ── Shimmer text ── */
+.shimmer-text {
+  background: linear-gradient(90deg, #f39c12 0%, #fff5f5 50%, #f39c12 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2.5s linear infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Fade in ── */
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+@keyframes fadeIn {
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Bounce ── */
+.bounce { animation: bounce 1.6s ease-in-out infinite; }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1a0a0a; }
+::-webkit-scrollbar-thumb { background: #c0392b; border-radius: 4px; }
