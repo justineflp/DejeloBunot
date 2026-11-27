@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import Snowfall from '../components/Snowfall.jsx'
 import Card from '../components/Card.jsx'
@@ -7,16 +7,31 @@ import { getEvent } from '../api/api.js'
 import { EVENT_ID } from '../api/constants.js'
 
 export default function HomePage() {
-  const [event, setEvent]     = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError]     = useState(null)
+  const [event, setEvent]       = useState(null)
+  const [loading, setLoading]   = useState(true)
+  const [waking, setWaking]     = useState(false)
+  const [error, setError]       = useState(null)
+
+  const loadEvent = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+    setWaking(false)
+    const wakeTimer = setTimeout(() => setWaking(true), 3000)
+    try {
+      const r = await getEvent(EVENT_ID)
+      setEvent(r.data)
+    } catch {
+      setError('Server is still waking up or unreachable. Click Retry to reconnect.')
+    } finally {
+      clearTimeout(wakeTimer)
+      setLoading(false)
+      setWaking(false)
+    }
+  }, [])
 
   useEffect(() => {
-    getEvent(EVENT_ID)
-      .then(r => setEvent(r.data))
-      .catch(() => setError('Unable to load event details. Please try again shortly.'))
-      .finally(() => setLoading(false))
-  }, [])
+    loadEvent()
+  }, [loadEvent])
 
   const formatDate = (d) =>
     d
@@ -61,8 +76,24 @@ export default function HomePage() {
 
       {/* Event summary card */}
       <Card className="w-full max-w-md mb-8">
-        {loading && <LoadingSpinner label="Loading event details…" />}
-        {error && <p className="text-primary text-sm text-center">{error}</p>}
+        {loading && (
+          <LoadingSpinner
+            label={waking ? 'Waking up server (up to 30–50s on first visit)…' : 'Loading event details…'}
+          />
+        )}
+        {error && (
+          <div className="text-center space-y-3">
+            <p className="text-primary text-sm">{error}</p>
+            <button
+              type="button"
+              onClick={loadEvent}
+              className="px-4 py-2 rounded-xl text-xs font-semibold transition-colors"
+              style={{ background: '#c0392b', color: '#fff5f5' }}
+            >
+              Wake Server &amp; Retry
+            </button>
+          </div>
+        )}
         {event && (
           <div className="space-y-3 text-sm">
             <div className="flex items-center justify-between border-b border-white/10 pb-2.5">

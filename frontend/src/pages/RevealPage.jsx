@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import Snowfall from '../components/Snowfall.jsx'
@@ -163,6 +163,8 @@ export default function RevealPage() {
   const [families, setFamilies]             = useState([])
   const [allParts, setAllParts]             = useState([])
   const [loading, setLoading]               = useState(true)
+  const [waking, setWaking]                 = useState(false)
+  const [loadError, setLoadError]           = useState(false)
   const [selectedId, setSelectedId]         = useState('')
   const [actionMode, setActionMode]         = useState('reveal') // 'reveal' | 'wishlist'
   const [pin, setPin]                       = useState('')
@@ -193,24 +195,36 @@ export default function RevealPage() {
     }
   }
 
-  useEffect(() => {
+  const loadParticipants = useCallback(async () => {
     setLoading(true)
-    getFamilies(EVENT_ID)
-      .then(async r => {
-        const fams = r.data || []
-        setFamilies(fams)
-        const all = await Promise.all(
-          fams.map(f =>
-            getParticipants(EVENT_ID, f.id)
-              .then(pr => (pr.data || []).map(p => ({ ...p, familyId: f.id, familyName: f.name })))
-              .catch(() => [])
-          )
+    setLoadError(false)
+    setWaking(false)
+    const wakeTimer = setTimeout(() => setWaking(true), 3000)
+    try {
+      const r = await getFamilies(EVENT_ID)
+      const fams = r.data || []
+      setFamilies(fams)
+      const all = await Promise.all(
+        fams.map(f =>
+          getParticipants(EVENT_ID, f.id)
+            .then(pr => (pr.data || []).map(p => ({ ...p, familyId: f.id, familyName: f.name })))
+            .catch(() => [])
         )
-        setAllParts(all.flat())
-      })
-      .catch(() => toast.error('Could not load participants.'))
-      .finally(() => setLoading(false))
+      )
+      setAllParts(all.flat())
+    } catch {
+      setLoadError(true)
+      toast.error('Server is waking up or unreachable. Please retry.')
+    } finally {
+      clearTimeout(wakeTimer)
+      setLoading(false)
+      setWaking(false)
+    }
   }, [])
+
+  useEffect(() => {
+    loadParticipants()
+  }, [loadParticipants])
 
   const handleReveal = async (e) => {
     e.preventDefault()
@@ -288,7 +302,23 @@ export default function RevealPage() {
       {!result ? (
         <Card className="w-full max-w-sm fade-in">
           {loading ? (
-            <LoadingSpinner label="Loading participants…" />
+            <LoadingSpinner
+              label={waking ? 'Waking up server (up to 30–50s on first visit)…' : 'Loading participants…'}
+            />
+          ) : loadError ? (
+            <div className="text-center space-y-3 py-2">
+              <p className="text-primary text-sm">
+                The server is taking longer than expected to wake up.
+              </p>
+              <button
+                type="button"
+                onClick={loadParticipants}
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors"
+                style={{ background: '#c0392b', color: '#fff5f5' }}
+              >
+                Wake Server &amp; Retry
+              </button>
+            </div>
           ) : (
             <form onSubmit={actionMode === 'reveal' ? handleReveal : handleSaveWishlistOnly} className="space-y-5">
               <div>

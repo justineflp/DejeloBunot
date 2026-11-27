@@ -1,0 +1,15 @@
+name: Keep Render Backend Warm
+
+on:
+  schedule:
+    # Ping every 12 minutes so Render free tier stays warm during active use
+    - cron: '*/12 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Health check ping
+        run: |
+          curl -fsS --max-time 60 https://dejelo-bunot-backend.onrender.com/actuator/health || true
