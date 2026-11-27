@@ -294,7 +294,7 @@ export default function RevealPage() {
                   <select
                     value={selectedId}
                     onChange={e => handleSelectParticipant(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl text-sm outline-none appearance-none"
+                    className="w-full px-4 py-3 rounded-xl text-base sm:text-sm outline-none appearance-none"
                     style={{ background: '#1a0a0a', border: '1px solid rgba(192,57,43,0.4)', color: '#fff5f5' }}>
                     <option value="">— Choose participant —</option>
                     {byFamily.map(({ family, parts }) => (
@@ -367,7 +367,7 @@ export default function RevealPage() {
                       onChange={e => { setWishlistText(e.target.value); setWishlistSaved(false) }}
                       rows={4}
                       placeholder="e.g. Socks, chocolates, a good book…"
-                      className="w-full px-4 py-3 rounded-xl text-sm outline-none resize-none"
+                      className="w-full px-4 py-3 rounded-xl text-base sm:text-sm outline-none resize-none"
                       style={{ background: '#1a0a0a', border: '1px solid rgba(39,174,96,0.4)', color: '#fff5f5' }}
                     />
                   </div>

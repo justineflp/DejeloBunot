@@ -108,14 +108,14 @@ function FamilyMembersPanel({ family, adminPin, onFamilyDeleted }) {
           {/* Add member form */}
           <form onSubmit={handleAdd} className="flex flex-col sm:flex-row gap-2 mt-2">
             <input value={newName} onChange={e => setNewName(e.target.value)}
-              placeholder="Member name" className="flex-1 px-3 py-2 rounded-lg text-sm outline-none"
+              placeholder="Member name" className="flex-1 min-w-0 px-3 py-2 rounded-lg text-base sm:text-sm outline-none"
               style={{ background: '#1a0a0a', border: '1px solid rgba(192,57,43,0.4)', color: '#fff5f5' }} />
             <input value={newPin} onChange={e => setNewPin(e.target.value)}
-              placeholder="4-digit PIN" maxLength={4} pattern="\d{4}"
-              className="w-28 px-3 py-2 rounded-lg text-sm font-mono outline-none"
+              placeholder="4-digit PIN" maxLength={4} pattern="\d{4}" inputMode="numeric"
+              className="w-full sm:w-28 px-3 py-2 rounded-lg text-base sm:text-sm font-mono outline-none"
               style={{ background: '#1a0a0a', border: '1px solid rgba(192,57,43,0.4)', color: '#fff5f5' }} />
             <button type="submit" disabled={adding}
-              className="px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-60"
+              className="px-4 py-2 rounded-lg text-base sm:text-sm font-semibold transition-colors disabled:opacity-60"
               style={{ background: '#27ae60' }}>
               {adding ? '…' : '+ Add'}
             </button>
@@ -261,10 +261,10 @@ export default function AdminDashboard() {
               <h2 className="font-heading text-2xl mb-4" style={{ color: '#f39c12' }}>Add Family</h2>
               <form onSubmit={handleAddFamily} className="flex gap-2">
                 <input value={newFamily} onChange={e => setNewFamily(e.target.value)}
-                  placeholder="Family name…" className="flex-1 px-4 py-2 rounded-xl outline-none"
+                  placeholder="Family name…" className="flex-1 min-w-0 px-4 py-2 rounded-xl text-base sm:text-sm outline-none"
                   style={{ background: '#1a0a0a', border: '1px solid rgba(192,57,43,0.4)', color: '#fff5f5' }} />
                 <button type="submit" disabled={addingFam}
-                  className="px-5 py-2 rounded-xl font-semibold transition-colors disabled:opacity-60"
+                  className="shrink-0 px-5 py-2 rounded-xl font-semibold transition-colors disabled:opacity-60"
                   style={{ background: '#27ae60' }}>
                   {addingFam ? '…' : '+ Add'}
                 </button>
